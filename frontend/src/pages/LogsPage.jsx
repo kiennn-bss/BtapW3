@@ -47,7 +47,7 @@ export default function LogsPage() {
     <div className={`app-shell ${menuOpen ? "menu-open" : ""}`}>
       <Sidebar menuOpen={menuOpen} setMenuOpen={setMenuOpen} active="logs" />
       <main className="main-content">
-        <Topbar title="Action Logs" onOpenMenu={() => setMenuOpen(true)} />
+        <Topbar title="Action Logs" menuOpen={menuOpen} onOpenMenu={() => setMenuOpen(true)} />
         <div className="dashboard-body logs-body">
           <section className="devices-card logs-card">
             <div className="section-heading">

@@ -10,8 +10,18 @@ export default function Sidebar({ menuOpen, setMenuOpen, active }) {
           onClick={() => setMenuOpen(false)}
         />
       )}
-      <aside className="sidebar">
-        <div className="brand">Device Manager</div>
+      <aside className="sidebar" id="app-sidebar">
+        <div className="brand">
+          Device Manager
+          <button
+            className="sidebar-close"
+            type="button"
+            aria-label="Close menu"
+            onClick={() => setMenuOpen(false)}
+          >
+            ×
+          </button>
+        </div>
         <nav>
           <button
             className={`nav-item ${active === "dashboard" ? "active" : ""}`}

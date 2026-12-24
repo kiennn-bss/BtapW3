@@ -12,12 +12,7 @@ import useRequireAuth from "../hooks/useRequireAuth";
 import { addDevice, getDevices } from "../services/dashboard.service";
 import MobileDashboardPage from "./MobileDashboardPage";
 
-const chartData = [
-  { name: "TV", value: 50, color: "#ef6a8a" },
-  { name: "Washer", value: 60, color: "#ecb649" },
-  { name: "Refrigerator", value: 80, color: "#4dc1c3" },
-  { name: "Selling Fan", value: 100, color: "#ed8d50" },
-];
+const chartColors = ["#ef6a8a", "#ecb649", "#4dc1c3", "#ed8d50", "#7d70b2", "#5da5d9"];
 
 export default function DashboardPage() {
   useRequireAuth();
@@ -35,7 +30,7 @@ export default function DashboardPage() {
 
   useEffect(() => {
     if (localStorage.getItem("soiot-auth") === "true") {
-      getDevices().then(setDevices);
+      getDevices().then(setDevices).catch(() => setDevices([]));
     }
   }, []);
 
@@ -48,16 +43,13 @@ export default function DashboardPage() {
     );
   }
 
-  const referenceDevices = devices.length
-    ? devices
-    : [
-        { name: "TV", id: "00:1B:44:11:3A:B7", type: "127.0.0.2", status: "2021-05-31", value: 50 },
-        { name: "Washer", id: "00:1B:44:11:3A:B8", type: "127.0.0.3", status: "2021-05-31", value: 60 },
-        { name: "Refrigerator", id: "00:1B:44:11:3A:B9", type: "127.0.0.4", status: "2021-05-31", value: 80 },
-        { name: "Selling Fan", id: "00:1B:44:11:3A:C0", type: "127.0.0.5", status: "2021-05-31", value: 100 },
-      ];
+  const chartData = devices.map((device, index) => ({
+    name: device.name,
+    value: Number(device.value) || 0,
+    color: chartColors[index % chartColors.length],
+  }));
 
-  const totalPower = referenceDevices.reduce(
+  const totalPower = devices.reduce(
     (total, device) => total + (Number(device.value) || 0),
     0,
   );
@@ -82,7 +74,7 @@ export default function DashboardPage() {
     <div className={`app-shell ${menuOpen ? "menu-open" : ""}`}>
       <Sidebar menuOpen={menuOpen} setMenuOpen={setMenuOpen} active="dashboard" />
       <main className="main-content">
-        <Topbar title="Dashboard" onOpenMenu={() => setMenuOpen(true)} />
+        <Topbar title="Dashboard" menuOpen={menuOpen} onOpenMenu={() => setMenuOpen(true)} />
         <div className="dashboard-body">
           <section className="chart-card">
             <h3>Power Consumption (Kw/h)</h3>
@@ -119,9 +111,14 @@ export default function DashboardPage() {
               <div className="device-row device-header reference-header">
                 <span>Devices</span><span>MAC Address</span><span>IP</span><span>Created Date</span><span>Power Consumption (Kw/h)</span>
               </div>
-              {referenceDevices.map((device, index) => (
+              {devices.length === 0 && (
+                <div className="device-row reference-row">
+                  <span>No devices found</span>
+                </div>
+              )}
+              {devices.map((device, index) => (
                 <div className="device-row reference-row" key={`${device.id}-${device.name}-${index}`}>
-                  <span>{device.name}</span><span>{device.id}</span><span>{device.type}</span>
+                  <span>{device.name}</span><span>{device.id}</span><span>{device.ip || device.type}</span>
                   <span>{device.status}</span><span>{device.value || "-"}</span>
                 </div>
               ))}

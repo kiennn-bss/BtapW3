@@ -36,7 +36,7 @@
   padding: 0 18px;
   color: #374554;
   border-bottom: 1px solid #edf0f2;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
 }
 
@@ -56,7 +56,7 @@
   gap: 12px;
   padding: 0 18px;
   text-align: left;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .mobile-nav-item.active {
@@ -81,7 +81,7 @@
 .mobile-topbar h1 {
   margin: 0 0 0 4px;
   color: #394958;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .mobile-hamburger {
@@ -109,7 +109,7 @@
   border-radius: 4px;
   background: #fff;
   color: #687789;
-  font-size: 11px;
+  font-size: 13px;
   padding: 0 9px;
 }
 
@@ -135,7 +135,7 @@
   margin: 0 0 20px;
   color: #7f8d9b;
   text-align: center;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .mobile-chart-bars {
@@ -149,11 +149,11 @@
   align-items: center;
   gap: 8px;
   color: #71808e;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .mobile-bar-row b {
-  font-size: 11px;
+  font-size: 14px;
   text-align: right;
 }
 
@@ -179,7 +179,7 @@
 
 .mobile-add-device label {
   color: #7d8995;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .mobile-add-device input {
@@ -189,7 +189,7 @@
   border: 1px solid #dde4ea;
   border-radius: 3px;
   padding: 0 10px;
-  font-size: 13px;
+  font-size: 15px;
   outline: none;
 }
 
@@ -201,12 +201,12 @@
   border-radius: 5px;
   background: #ef7d21;
   color: #fff;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .mobile-validation {
   color: #d33;
-  font-size: 10px;
+  font-size: 12px;
   text-align: center;
 }

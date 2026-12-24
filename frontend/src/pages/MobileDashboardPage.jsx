@@ -10,6 +10,9 @@ export default function MobileDashboardPage({ devices, onDeviceAdded }) {
   const [ip, setIp] = useState("");
   const [power, setPower] = useState("");
   const [validation, setValidation] = useState("");
+  const chartColors = ["#ef6a8a", "#ecb649", "#4dc1c3", "#ed8d50", "#7d70b2", "#5da5d9"];
+  const chartDevices = devices;
+  const maxPower = Math.max(...chartDevices.map((device) => Number(device.value) || 0), 1);
 
   useEffect(() => {
     setValidation("");
@@ -84,23 +87,24 @@ export default function MobileDashboardPage({ devices, onDeviceAdded }) {
           <section className="mobile-chart-card">
             <h2>Power Consumption (Kw/h)</h2>
             <div className="mobile-chart-bars" aria-label="Device power chart">
-              {[
-                ["TV", 50, "#ef6a8a"],
-                ["Washer", 60, "#ecb649"],
-                ["Refrigerator", 80, "#4dc1c3"],
-                ["Selling Fan", 100, "#ed8d50"],
-              ].map(([label, value, color]) => (
-                <div className="mobile-bar-row" key={label}>
-                  <span>{label}</span>
+              {chartDevices.length === 0 && (
+                <div className="mobile-validation">No devices found</div>
+              )}
+              {chartDevices.map((device, index) => {
+                const value = Number(device.value) || 0;
+                return (
+                <div className="mobile-bar-row" key={`${device.id || device.name}-${index}`}>
+                  <span>{device.name}</span>
                   <div className="mobile-bar-track">
                     <div
                       className="mobile-bar-fill"
-                      style={{ width: `${value}%`, background: color }}
+                      style={{ width: `${(value / maxPower) * 100}%`, background: chartColors[index % chartColors.length] }}
                     />
                   </div>
                   <b>{value}</b>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </section>
 

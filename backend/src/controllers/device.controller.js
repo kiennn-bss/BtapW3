@@ -1,14 +1,21 @@
 const deviceService = require("../services/device.service");
 
-const getDevices = (req, res) => {
-    res.json(deviceService.getDevices());
+const getDevices = async (req, res) => {
+    try {
+        const devices = await deviceService.getDevices();
+        res.json(devices);
+    } catch (error) {
+        console.error("Failed to get devices:", error);
+        res.status(500).json({ message: "Failed to load devices" });
+    }
 };
 
-const addDevice = (req, res) => {
+const addDevice = async (req, res) => {
     try {
-        const device = deviceService.addDevice(req.body);
+        const device = await deviceService.addDevice(req.body);
         res.status(201).json(device);
     } catch (error) {
+        console.error("Failed to add device:", error);
         res.status(error.statusCode || 500).json({ message: error.message });
     }
 };

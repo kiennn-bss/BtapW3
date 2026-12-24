@@ -8,6 +8,19 @@ const findAll = async () => {
     return result.rows;
 };
 
+const findDuplicate = async (name, ip) => {
+    const result = await pool.query(
+        `SELECT id, name, ip
+         FROM devices
+         WHERE LOWER(BTRIM(name)) = LOWER(BTRIM($1))
+            OR BTRIM(ip) = BTRIM($2)
+         LIMIT 1`,
+        [name, ip]
+    );
+
+    return result.rows[0] || null;
+};
+
 const create = async (device) => {
     const { name, id, type, status, value, ip } = device;
 
@@ -21,4 +34,4 @@ const create = async (device) => {
     return result.rows[0];
 };
 
-module.exports = { findAll, create };
+module.exports = { findAll, findDuplicate, create };

@@ -17,11 +17,12 @@ CREATE TABLE IF NOT EXISTS users (
 -- =====================================
 
 CREATE TABLE IF NOT EXISTS devices (
-    id SERIAL PRIMARY KEY,
-    device_code VARCHAR(50) UNIQUE NOT NULL,
-    device_name VARCHAR(100) NOT NULL,
+    id VARCHAR(50) PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    type VARCHAR(50),
     status VARCHAR(30) DEFAULT 'offline',
-    location VARCHAR(255),
+    value NUMERIC(10,2) DEFAULT 0,
+    ip VARCHAR(45),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 

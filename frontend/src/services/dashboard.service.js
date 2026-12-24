@@ -15,8 +15,9 @@ export async function getDevices() {
   if (response.status === 401 && await ensureSession()) {
     response = await fetch(`${API_BASE_URL}/api/devices`, { credentials: "include" });
   }
-  if (!response.ok) return [];
-  return response.json();
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.message || "Unable to load devices");
+  return data;
 }
 
 export async function addDevice(device) {
